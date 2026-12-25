@@ -218,7 +218,7 @@ function goals(){
 }
 function more(){
   const t=T(),r=S.rates;
-  return `<h2>${t.language}</h2><div class="seg">${[['es','Español'],['en','English'],['it','Italiano'],['pt','Português']].map(([k,n])=>btn('lang',n,S.lang===k?'on':'',k)).join('')}</div>
+  return `<h2>${t.language}</h2><div class="seg two">${[['es','Español'],['en','English'],['it','Italiano'],['pt','Português']].map(([k,n])=>btn('lang',n,S.lang===k?'on':'',k)).join('')}</div>
   ${btn('theme',S.theme==='dark'?t.light:t.dark)}${btn('cats',t.myCats)}
   <h2>${t.rates}</h2><div class="card"><span class="soft">${t.updated.replace('{d}',r.date)}</span><div><label for="usd">1 USD = COP</label><input id="usd" type="number" step="any" value="${r.usd}"></div><div><label for="eurusd">1 EUR = USD</label><input id="eurusd" type="number" step="any" value="${r.eurusd}"></div><span class="soft">1 EUR ≈ ${fmt(r.usd*r.eurusd,'COP')}. ${t.manual}</span>${btn('rates',t.update,'tint')}</div>
   <h2>${t.lockT}</h2><div class="card"><span class="soft">${t.lockNote}</span>${lockInfo?btn('pin',t.pinChange,'tint')+(hasBio?btn('bio',lockInfo.cred?t.bioOff:t.bioOn,'tint'):'')+btn('pin-off',t.pinOff,'link'):btn('pin',t.pinOn,'tint')}</div>
